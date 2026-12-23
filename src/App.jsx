@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
+import CookieNotice, { readCookieChoice, saveCookieChoice } from './CookieNotice.jsx';
+import { useLayoutEffect, useRef, useState } from 'react';
 import SiteHeader from './SiteHeader.jsx';
 import { About, Join, Location } from './Club.jsx';
 import { Equipment, Specialties, Training } from './Catalog.jsx';
@@ -72,6 +73,13 @@ function navigateToSection(event) {
 }
 
 export default function App() {
+  const [cookieChoice, setCookieChoice] = useState(readCookieChoice);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  function chooseCookies(choice) {
+    saveCookieChoice(choice);
+    setCookieChoice(choice);
+    setSettingsOpen(false);
+  }
   const mainRef = useRef(null);
   const { depth, activeSection } = useDiveMotion(sections, mainRef);
 
@@ -86,6 +94,9 @@ export default function App() {
       <SiteHeader activeSection={activeSection} />
       <main id="content" ref={mainRef} tabIndex={-1}>
         {sections.map((section) => {
+          if (section.id === 'location') {
+            return <Location key={section.id} section={section} allowMap={cookieChoice === 'accepted'} onSettings={() => setSettingsOpen(true)} />;
+          }
           const Section = sectionComponents[section.id];
           return <Section key={section.id} section={section} />;
         })}
@@ -95,10 +106,13 @@ export default function App() {
         <div className="content footer-inner">
           <span>{clubName}</span>
           <span className="footer-note">Шкала показывает виртуальную глубину</span>
+          <a href="./privacy.html">Политика обработки персональных данных</a>
+          <button type="button" className="cookie-settings" onClick={() => setSettingsOpen(true)}>Настройки cookie</button>
           <a href="#surface">На поверхность</a>
           <p className="footer-note footer-disclaimer">Информация на сайте носит ознакомительный характер и не является публичной офертой.</p>
         </div>
       </footer>
+      {(!cookieChoice || settingsOpen) && <CookieNotice onChoose={chooseCookies} />}
     </div>
   );
 }

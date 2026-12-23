@@ -44,7 +44,7 @@ export function About({ section }) {
   );
 }
 
-export function Location({ section }) {
+export function Location({ section, allowMap, onSettings }) {
   return (
     <CatalogSection {...section} category="Адрес клуба" title="Маршрут до клуба">
       <div className="location-grid">
@@ -58,13 +58,16 @@ export function Location({ section }) {
           </div>
         </div>
         <figure className="location-map">
-          <iframe
+          {allowMap ? <iframe
             title={`${clubName} на Яндекс Картах`}
             src="https://yandex.ru/map-widget/v1/?z=16&ol=biz&oid=178744849408"
             width="760"
             height="420"
             loading="lazy"
-          />
+          /> : <div className="map-prompt">
+            <p>Чтобы увидеть встроенную карту, разрешите cookie Яндекс Карт в настройках.</p>
+            <button type="button" className="button" onClick={onSettings}>Открыть настройки cookie</button>
+          </div>}
           <figcaption>
             Для загрузки карты нужен интернет.{' '}
             <a href="https://yandex.ru/maps/org/dayving_klub_rtu_mirea/178744849408/" target="_blank" rel="noopener">Открыть метку в Яндекс Картах</a>
@@ -91,6 +94,7 @@ export function Join({ section }) {
           <a className="button contact-button" href={contacts.email.href}><ContactIcon type="email" />Написать инструктору</a>
           <a className="button contact-button" href={contacts.telegram.href}><ContactIcon type="telegram" />Клуб в Telegram</a>
         </div>
+        <p className="join-privacy">Когда вы обращаетесь в клуб, мы используем ваши контактные данные, чтобы ответить на вопрос или согласовать запись. <a href="./privacy.html#booking">Подробнее об обработке данных</a>.</p>
       </div>
     </section>
   );
