@@ -12,17 +12,17 @@ export function saveCookieChoice(choice) {
   document.cookie = cookieName + '=' + choice + '; Max-Age=15552000; Path=/; SameSite=Lax' + secure;
 }
 
-export default function CookieNotice({ onChoose }) {
+export default function CookieNotice({ onChoose, settingsOpen }) {
   return (
     <aside className="cookie-notice" aria-label="Настройки cookie">
       <div>
         <strong>Разрешить cookie?</strong>
         <p>Мы используем файлы cookie для аналитики и улучшения работы сервиса.</p>
         <p>Нажимая «Принять», вы даёте согласие на это. Подробнее — в <a href="./privacy.html#cookies">Политике конфиденциальности</a>.</p>
-        <div className="cookie-actions">
-          <button className="button" type="button" onClick={() => onChoose('accepted')}>Принять</button>
-          <button className="button" type="button" onClick={() => onChoose('declined')}>Отказаться</button>
-        </div>
+      </div>
+      <div className="cookie-actions">
+        <button className="button" type="button" onClick={() => onChoose('accepted')}>Принять</button>
+        {settingsOpen && <button className="button" type="button" onClick={() => onChoose('declined')}>Отказаться</button>}
       </div>
     </aside>
   );

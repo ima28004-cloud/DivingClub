@@ -112,7 +112,7 @@ export default function App() {
           <p className="footer-note footer-disclaimer">Информация на сайте носит ознакомительный характер и не является публичной офертой.</p>
         </div>
       </footer>
-      {(!cookieChoice || settingsOpen) && <CookieNotice onChoose={chooseCookies} />}
+      {(!cookieChoice || settingsOpen) && <CookieNotice onChoose={chooseCookies} settingsOpen={settingsOpen} />}
     </div>
   );
 }
