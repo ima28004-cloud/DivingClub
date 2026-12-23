@@ -668,9 +668,8 @@ h1 {
   position: fixed;
   z-index: 100;
   bottom: max(1rem, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(42rem, calc(100% - 2rem));
+  right: max(1rem, env(safe-area-inset-right));
+  width: min(27rem, calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right))));
   box-sizing: border-box;
   display: flex;
   align-items: center;
