@@ -669,12 +669,13 @@ h1 {
   z-index: 100;
   bottom: max(.5rem, env(safe-area-inset-bottom));
   left: max(1rem, env(safe-area-inset-left));
-  width: min(52rem, calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right))));
+  width: max-content;
+  max-width: calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right)));
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: .75rem;
-  padding: 1rem 1.25rem;
+  gap: .625rem;
+  padding: .75rem .875rem;
   background: #102b3c;
   color: #fff;
   border: 1px solid #507589;
@@ -691,7 +692,7 @@ h1 {
   .cookie-notice { gap: .65rem; padding: .8rem; }
   .cookie-actions .button { min-width: 0; padding-inline: .65rem; }
 }
-.cookie-notice > div:first-child { max-width: 36rem; min-width: 0; overflow-wrap: anywhere; }
+.cookie-notice > div:first-child { max-width: 31rem; min-width: 0; overflow-wrap: anywhere; }
 .cookie-actions { display: grid; flex: none; gap: .5rem; }
 .cookie-settings { background: transparent; color: inherit; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; justify-self: start; }
 .cookie-notice { max-height: 85vh; overflow-y: auto; }
